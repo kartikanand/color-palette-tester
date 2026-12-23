@@ -1,17 +1,28 @@
 # Color Palette Tester
 
-A small web page for checking whether the colors in a palette work together as text and background. It computes the WCAG 2.1 contrast ratio for every ordered pair of colors.
+See which colors in a palette are readable together. It works out the WCAG 2.1 contrast ratio for every pair of colors, as text and as background.
 
 **Live site: https://kartikanand.github.io/color-palette-tester/**
 
-## Usage
+## Features
 
-No build step. Open `index.html` in a browser.
+- A grid of every pair, updated as you type, with the ratio and its grade: AAA, AA, large text only, or fail
+- Hex values or the color picker, up to 12 colors
+- Paste a list of colors, or some CSS, to load a whole palette
+- The palette is kept in the link, so you can bookmark or share it
 
-1. Enter colors as hex values (e.g. `#1a2b3c`) or with the color picker. Five slots are provided, and you can add or remove more.
-2. Click **Test Palette**.
-3. Each pair is shown as sample text (second color) on a background (first color), with its contrast ratio. A ratio of 4.5 or more, the WCAG AA threshold for normal text, is marked green and anything lower is marked red.
+Plain HTML, CSS and JavaScript modules, with no dependencies and no build step.
 
-## Built with
+## Run locally
 
-Vanilla JavaScript and [Color.js](https://colorjs.io/), loaded from its CDN.
+```sh
+python3 -m http.server
+```
+
+Then open http://localhost:8000.
+
+## Test
+
+```sh
+node --test
+```

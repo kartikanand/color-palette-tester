@@ -2,45 +2,58 @@
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>Color Palette Tester</title>
-
-    <style>
-      .palette-container {
-        display: flex;
-        flex-direction: column;
-        gap: 1rem;
-      }
-
-      .palette-color {
-        display: flex;
-        flex-direction: column;
-        gap: 0.25rem;
-      }
-
-      .palette-color > input[type="text"] {
-        width: 10rem;
-      }
-
-      .palette-color > button {
-        width: 10rem;
-      }
-    </style>
+    <meta name="description" content="Check the WCAG contrast of every pair of colors in a palette." />
+    <link rel="icon" href="favicon.svg" type="image/svg+xml" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Fira+Mono:wght@400;700&family=Josefin+Sans:wght@700&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="style.css" />
+    <script type="module" src="js/main.js"></script>
   </head>
   <body>
-    <h1>Color Palette Tester</h1>
-    <div class="palette-container"></div>
+    <header>
+      <h1>Color Palette Tester</h1>
+      <p>See which colors in your palette are readable together.</p>
+    </header>
 
-    <br />
+    <main>
+      <section aria-labelledby="palette-title">
+        <h2 id="palette-title">palette</h2>
+        <ul id="colors"></ul>
+        <div class="actions">
+          <button type="button" id="add">Add color</button>
+          <button type="button" id="share">Copy link</button>
+          <span id="status" role="status"></span>
+        </div>
+        <p class="hint">Tip: paste a whole list of hex colors, or some CSS, into any field.</p>
+      </section>
 
-    <div class="button-container">
-      <button type="button" id="add-palette">Add Palette</button>
-      <button type="button" id="test-palette">Test Palette</button>
-    </div>
+      <section aria-labelledby="contrast-title">
+        <h2 id="contrast-title">contrast</h2>
+        <p id="empty" hidden>Add at least two different colors to compare them.</p>
+        <div id="results">
+          <p id="summary"></p>
+          <div class="scroll" tabindex="0" role="region" aria-label="Contrast grid">
+            <table id="grid">
+              <thead></thead>
+              <tbody></tbody>
+            </table>
+          </div>
+          <dl class="legend">
+            <div><dt><span class="grade" data-grade="AAA">AAA</span></dt><dd>7 or more. Works for any text.</dd></div>
+            <div><dt><span class="grade" data-grade="AA">AA</span></dt><dd>4.5 or more. Fine for normal text.</dd></div>
+            <div><dt><span class="grade" data-grade="Large">Large</span></dt><dd>3 or more. Large text only: 24px, or 19px bold.</dd></div>
+            <div><dt><span class="grade" data-grade="Fail">Fail</span></dt><dd>Under 3. Don't use it for text.</dd></div>
+          </dl>
+        </div>
+      </section>
+    </main>
 
-    <div id="results"></div>
-
-    <script src="https://colorjs.io/dist/color.global.js"></script>
-    <script src="app.js"></script>
+    <footer>
+      <a href="https://github.com/kartikanand/color-palette-tester">source</a>
+      <a href="https://www.kartikanand.com/">kartik anand</a>
+    </footer>
   </body>
 </html>
