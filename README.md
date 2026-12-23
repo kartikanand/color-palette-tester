@@ -2,6 +2,8 @@
 
 A small web page for checking whether the colors in a palette work together as text and background. It computes the WCAG 2.1 contrast ratio for every ordered pair of colors.
 
+**Live site: https://kartikanand.github.io/color-palette-tester/**
+
 ## Usage
 
 No build step. Open `index.html` in a browser.
